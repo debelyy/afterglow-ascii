@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Afterglow · 30 scenes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070808;color:#f5f2fa;font:15px/1.5 "Segoe UI",sans-serif;--a:#c7ff00;--b:#74ff00}main{max-width:1280px;margin:auto;padding:28px 34px 44px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:20px}h1{font-size:26px;letter-spacing:-.05em;margin:0}small,.idx,.mark{font:13px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:.075em;color:var(--a)}.mark{font-size:19px;margin-right:8px}button{font:inherit;border:1px solid #383a46;border-radius:10px;background:#14151e;color:inherit;padding:9px 16px;cursor:pointer}button:focus-visible,button:hover{border-color:var(--a);outline:none}#dice{color:#12111b;background:var(--a);border-color:var(--a);font-weight:600}.stage{display:grid;grid-template-columns: minmax(0,2.4fr) minmax(270px,1fr);gap:22px;align-items:stretch}.screen{overflow:hidden;border:1px solid #31313f;border-radius:9px;background:#0d0e18}img{display:block;width:100%}#wall{aspect-ratio:16/9}#grid img{aspect-ratio:16/9;background:#080808}#strip{aspect-ratio:720/84;border-top:1px solid var(--b)}aside{display:flex;flex-direction:column;justify-content:space-between;gap:20px;background:linear-gradient(145deg,color-mix(in srgb,var(--b) 17%,#12111c),#10111a);border:1px solid #32323f;border-radius:16px;padding:24px}h2{font-size:clamp(30px,3vw,46px);line-height:1.04;font-weight:600;letter-spacing:-.055em;margin:12px 0}p{color:#b4b5c8;margin:8px 0}#chips{display:flex;height:9px;border-radius:4px;overflow:hidden;margin:22px 0 8px}#chips div{flex:1}#popup{margin:10px auto 0;border-radius:8px;max-height:130px;object-fit:contain}#type{background:transparent;color:var(--a);border:0;padding:0;text-decoration:underline;text-underline-offset:4px}nav{justify-content:flex-start;margin:22px 0 15px;gap:7px}nav button{padding:7px 13px}nav button[aria-pressed=true]{color:var(--a);border-color:var(--a)}#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}#grid button{padding:0;text-align:left;overflow:hidden}#grid span{display:block;padding:7px 10px 9px}#grid button[aria-pressed=true]{border-color:var(--a);color:var(--a)}footer{margin-top:20px;color:#acaec2}footer a{color:var(--a)}@media(max-width:850px){.stage{grid-template-columns:1fr}#grid{grid-template-columns:repeat(3,1fr)}aside{display:grid;grid-template-columns:1fr 1fr;padding:16px}main{padding:18px}}@media(max-width:520px){#grid{grid-template-columns:repeat(2,1fr)}aside{display:flex}header .row{gap:6px}button{padding:8px 12px}}
+</style>
+<main><header><h1><span class="mark">* / +</span>Afterglow / ACID</h1><div class="row"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button><button id="pause">Pause</button><button id="dice">↻ Shuffle</button></div></header>
+<div class="stage"><div class="screen"><img id="wall" alt="Wallpaper"><img id="strip" alt="Start menu strip"></div>
+<aside><div><small id="count"></small><h2 id="name"></h2><p id="subtitle"></p><div id="chips"></div></div>
+<div><button id="type">Alt + Tab ↻</button><img id="popup" alt="Flyout artwork"></div>
+<p>The Start animation sits below the wallpaper. Click the flyout title above to cycle through the other effects.</p></aside></div>
+<nav id="tabs"></nav><div id="grid"></div><footer>Use the arrow keys to browse. This offline preview leaves your system untouched. <a href="README.md">Theme controls</a></footer></main>
+<script>
+const data=[["Orbit","050704","209000","b4ff00","f7ff00"],["Flare","090504","bc1300","ff4300","ffb800"],["Helix","020807","008557","00ff87","00fff5"],["Vortex","07030b","5300e9","bd13ff","ff28e2"],["Quasar","090307","b30031","ff005d","ff338e"],["Phase","03060b","0035c9","008aff","00eaff"],["Cable","050704","209000","b4ff00","f7ff00"],["Twin","090504","bc1300","ff4300","ffb800"],["Hollow","020807","008557","00ff87","00fff5"],["Atom","07030b","5300e9","bd13ff","ff28e2"],["Sling","090307","b30031","ff005d","ff338e"],["Halo","03060b","0035c9","008aff","00eaff"],["Crush","050704","209000","b4ff00","f7ff00"],["Grid","090504","bc1300","ff4300","ffb800"],["Vector","020807","008557","00ff87","00fff5"],["Spine","07030b","5300e9","bd13ff","ff28e2"],["Ring","090307","b30031","ff005d","ff338e"],["Circuit","03060b","0035c9","008aff","00eaff"],["Pulse","050704","209000","b4ff00","f7ff00"],["Drive","090504","bc1300","ff4300","ffb800"],["Storm","020807","008557","00ff87","00fff5"],["Fluxion","07030b","5300e9","bd13ff","ff28e2"],["Signal","090307","b30031","ff005d","ff338e"],["Axis","03060b","0035c9","008aff","00eaff"],["Neutron","050704","209000","b4ff00","f7ff00"],["Inferno","090504","bc1300","ff4300","ffb800"],["Rift","020807","008557","00ff87","00fff5"],["Warp","07030b","5300e9","bd13ff","ff28e2"],["Doppler","090307","b30031","ff005d","ff338e"],["Void","03060b","0035c9","008aff","00eaff"]];
+const ru=['Saturn','Event horizon','Double helix','Vortex','Quasar','Oscilloscope','Braided cable','Binary system','Eclipse','Knot','Spike','Satellites','Linked rings','Torus','Sine wave','Spine','Intersection','Spiral arms','Pulse','Overdrive','Storm','Phase shift','Orbits','Axis','Neutron','Inferno','Rift','Warp grid','Doppler shift','Void'];
+const $=id=>document.getElementById(id),pic=i=>'Walls/'+String(i+1).padStart(2,'0')+'.png'
+let active=0, filter=-1, fx=0, stop=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const types=['Comet','Wave','Code'],labels=['Alt + Tab','Volume & brightness','Language'];
+function show(i){
+ active=i;let s=data[i],p=data[i%6],ext=stop?'.png':'.gif'
+ document.body.style.setProperty('--a','#'+s[3]);document.body.style.setProperty('--b','#'+s[2])
+ $('wall').src=pic(i);$('strip').src='Acid/Art/'+s[0]+ext
+ $('count').textContent=String(i+1).padStart(2,'0')+' / 30    ·    '+p[0];$('name').textContent=ru[i];$('subtitle').textContent=s[0]+'   ·   32 frames   ·   4 seconds'
+ $('chips').innerHTML=s.slice(1).map(hex=>'<div style="background:#'+hex+'" title="#'+hex+'"></div>').join('')
+ $('popup').src='Acid/Art/'+p[0]+'-'+types[fx]+ext;$('type').textContent=labels[fx]+' ↻';
+ $('pause').textContent=stop?'Play':'Pause'
+ for(const b of $('grid').children)b.setAttribute('aria-pressed',String(+b.dataset.i===active))
+}
+function ids(){return data.map((s,i)=>i).filter(i=>filter<0||i%6===filter)}
+function draw(){
+ $('grid').replaceChildren()
+ for(const i of ids()){
+ const b=document.createElement('button');b.dataset.i=i;b.innerHTML='<img loading="lazy" alt="" src="'+pic(i).replace('Walls/','Acid/Thumb/')+'"><span>'+ru[i]+'</span>';b.onclick=()=>{show(i);if(window.scrollY>180)window.scrollTo(0,0)};$('grid').append(b)
+ }
+ Array.from($('tabs').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===filter+1)))
+ show(ids().includes(active)?active:ids()[0])
+}
+;['All 30',...data.slice(0,6).map(s=>s[0])].forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>{filter=i-1;draw()};$('tabs').append(b)})
+function step(n){const l=ids();show(l[(l.indexOf(active)+n+l.length)%l.length])}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+$('dice').onclick=()=>{const l=ids().filter(i=>i!==active);show(l[Math.floor(Math.random()*l.length)])}
+$('pause').onclick=()=>{stop=!stop;show(active)}
+$('type').onclick=()=>{fx=(fx+1)%3;show(active)}
+document.onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}
+draw()
+</script></html>

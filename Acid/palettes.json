@@ -1,0 +1,74 @@
+[
+  {
+    "Name": "Orbit",
+    "Strips": [
+      "Orbit",
+      "Cable",
+      "Crush",
+      "Pulse",
+      "Neutron"
+    ],
+    "CPU": "FEFFD4",
+    "RAM": "C9FF00"
+  },
+  {
+    "Name": "Flare",
+    "Strips": [
+      "Flare",
+      "Twin",
+      "Grid",
+      "Drive",
+      "Inferno"
+    ],
+    "CPU": "FFF3D4",
+    "RAM": "FF6800"
+  },
+  {
+    "Name": "Helix",
+    "Strips": [
+      "Helix",
+      "Hollow",
+      "Vector",
+      "Storm",
+      "Rift"
+    ],
+    "CPU": "D4FFFD",
+    "RAM": "00FFAA"
+  },
+  {
+    "Name": "Vortex",
+    "Strips": [
+      "Vortex",
+      "Atom",
+      "Spine",
+      "Fluxion",
+      "Warp"
+    ],
+    "CPU": "FFDAFA",
+    "RAM": "D21AF6"
+  },
+  {
+    "Name": "Quasar",
+    "Strips": [
+      "Quasar",
+      "Sling",
+      "Ring",
+      "Signal",
+      "Doppler"
+    ],
+    "CPU": "FFDCEC",
+    "RAM": "FF106D"
+  },
+  {
+    "Name": "Phase",
+    "Strips": [
+      "Phase",
+      "Halo",
+      "Circuit",
+      "Axis",
+      "Void"
+    ],
+    "CPU": "D4FBFF",
+    "RAM": "00A9FF"
+  }
+]

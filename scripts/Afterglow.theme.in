@@ -1,0 +1,28 @@
+[Theme]
+DisplayName=Afterglow ACID
+ThemeId={2D97B424-A6E6-4944-BCE9-518BD4651019}
+
+[Control Panel\Desktop]
+Wallpaper=__WALLS__\01.png
+WallpaperStyle=10
+TileWallpaper=0
+Pattern=
+WindowsSpotlight=0
+
+[VisualStyles]
+Path=%SystemRoot%\resources\themes\Aero\Aero.msstyles
+ColorStyle=NormalColor
+Size=NormalSize
+AutoColorization=0
+ColorizationColor=0XC47821FF
+SystemMode=Dark
+AppMode=Dark
+VisualStyleVersion=10
+
+[MasterThemeSelector]
+MTSM=RJSPBS
+
+[Slideshow]
+Interval=1800000
+Shuffle=1
+ImagesRootPath=__WALLS__

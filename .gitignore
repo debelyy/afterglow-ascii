@@ -1,0 +1,14 @@
+/Generated/
+/Windhawk/
+/tray/Afterglow.ini
+/tray/Palette.ini
+/tools/Art/
+/tools/Walls/
+/tools/*.png
+*.exe
+*.obj
+*.pdb
+*.lnk
+*.zip
+Thumbs.db
+.DS_Store
