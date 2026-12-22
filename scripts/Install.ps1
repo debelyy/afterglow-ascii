@@ -63,10 +63,12 @@ function Remove-Edition {
  Write-Host 'Afterglow stopped. Keep this folder for reuse, or remove your dedicated portable copy after closing it.'
 }
 function Install-Edition {
+ if($QuickSetup -and ($approvedQuickRoot -ne $root -or $root -ne (Join-Path $env:LOCALAPPDATA 'Programs\Afterglow-ACID'))){
+  throw 'Run Setup.cmd from the extracted release.'
+ }
  if($env:PROCESSOR_ARCHITECTURE -ne 'AMD64' -or ![Environment]::Is64BitProcess -or [Environment]::OSVersion.Version.Build -lt 22000) {throw 'Use 64-bit Windows PowerShell on Windows 11.'}
  if ([Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {throw 'Please run Install without elevation.'}
  if($QuickSetup){
-  if($approvedQuickRoot -ne $root -or $root -ne (Join-Path $env:LOCALAPPDATA 'Programs\Afterglow-ACID')){throw 'Run Setup.cmd from the extracted release.'}
   . "$root\Setup.ps1" -Library
   Assert-CleanHost
   Install-PrivateEngine
