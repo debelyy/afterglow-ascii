@@ -2,7 +2,7 @@
 
 **An ASCII theme for Windows 11.** Open Start to find Saturn, a solar flare or a twisting helix. The colors follow you into the taskbar, Search, Explorer and Alt+Tab.
 
-[Download ZIP](https://github.com/debelyy/afterglow-ascii/releases/latest) · [На русском](README.ru.md) · [Installation](#install) · [Controls](#controls) · [Restore](#restore)
+[Download the main release](https://github.com/debelyy/afterglow-ascii/releases/latest) · [Quick Setup ZIP (preview)](https://github.com/debelyy/afterglow-ascii/releases/download/v0.2.0-quick.1/Afterglow-Quick-0.2.0.zip) · [На русском](README.ru.md) · [Installation](#install) · [Controls](#controls) · [Restore](#restore)
 
 ![Six four-second Start animations, stacked for comparison](docs/afterglow.gif)
 
@@ -33,9 +33,9 @@ Windows shuffles the still wallpapers. A scheduled PowerShell job checks the pri
 
 For Windows 11 x64 without Windhawk. Save your current Windows theme under a distinct name first. Extract the ZIP, double-click **Setup.cmd** as a normal user, review the changes and select **Yes**. If Windows blocks scripts, review the files and your device policy before proceeding.
 
-Setup stages files in `%LOCALAPPDATA%\Programs\Afterglow-ACID`, tests 96 profiles, downloads [Windhawk 2.0 beta 1](https://github.com/ramensoftware/windhawk/releases/tag/2.0.0-beta.1) and checks its SHA-256 and Authenticode signature. It sets up a dedicated portable copy and three mods for Start, the taskbar and Explorer. Windhawk starts at sign-in. A scheduled task rotates scenes every 30 minutes. Internet access is required.
+After confirmation, Setup copies files to `%LOCALAPPDATA%\Programs\Afterglow-ACID`, tests 96 profiles, downloads [Windhawk 2.0 beta 1](https://github.com/ramensoftware/windhawk/releases/tag/2.0.0-beta.1) and checks its SHA-256 and Authenticode signature. It sets up a dedicated portable copy and three mods for Start, the taskbar and Explorer. Windhawk starts at sign-in. A scheduled task rotates scenes every 30 minutes. Internet access is required.
 
-Use **Control.cmd** or **Restore.cmd** in the permanent folder. If you cancel before download, retry **Setup.cmd** from there. Existing Windhawk users should follow the manual instructions below. A full install on a clean Windows machine is still pending. This public edition excludes the author's personal shortcuts, settings and extra utilities.
+Use **Control.cmd** or **Restore.cmd** in the permanent folder. Cancel leaves it untouched. If the download fails, retry **Setup.cmd** from the permanent folder. Existing Windhawk users should follow the manual instructions below. The automated test installs Windhawk and three disabled mods on Windows Server. Interactive Windows 11 theme activation and restoration still need testing. This public edition excludes the author's personal shortcuts, settings and extra utilities.
 
 ### Manual setup
 

@@ -66,9 +66,9 @@ function Install-Edition {
  if($env:PROCESSOR_ARCHITECTURE -ne 'AMD64' -or ![Environment]::Is64BitProcess -or [Environment]::OSVersion.Version.Build -lt 22000) {throw 'Use 64-bit Windows PowerShell on Windows 11.'}
  if ([Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {throw 'Please run Install without elevation.'}
  if($QuickSetup){
-  if($root -ne (Join-Path $env:LOCALAPPDATA 'Programs\Afterglow-ACID')){throw 'Run Setup.cmd from the extracted release.'}
+  if($approvedQuickRoot -ne $root -or $root -ne (Join-Path $env:LOCALAPPDATA 'Programs\Afterglow-ACID')){throw 'Run Setup.cmd from the extracted release.'}
   . "$root\Setup.ps1" -Library
-  if(!(Confirm-QuickInstall)){Write-Host 'Cancelled before download.';return}
+  Assert-CleanHost
   Install-PrivateEngine
  }
  Test-Engine

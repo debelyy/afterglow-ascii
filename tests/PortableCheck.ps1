@@ -22,8 +22,20 @@ foreach($mod in $versions.Keys){
 $mods=@((Run-CLI mod list --json|ConvertFrom-Json).data.mods)
 if($mods.Count -ne 3 -or @($mods|Where-Object enabled).Count){throw 'Expected three disabled modules'}
 foreach($m in $mods){if($m.version -ne $versions[$m.id]){throw "Unexpected version $($m.id)"}}
+$checked=0
 foreach($profileFile in Get-ChildItem "$studio\*\*.json"){
  $id=if($profileFile.Name -match '^Bar'){'windows-11-taskbar-styler'}elseif($profileFile.Name -eq 'Explorer.json'){'windows-11-file-explorer-styler'}else{'windows-11-start-menu-styler'}
  Run-CLI mod settings write $id $profileFile.FullName --dry-run --quiet
+ $checked++
 }
-Write-Host 'PASS: signed Windhawk, three disabled mods, profile validation.'
+if($checked -ne 96){throw "Only validated $checked profiles"}
+foreach($pair in @(@('start-menu','OrbitLive'),@('taskbar','BarLive'),@('file-explorer','Explorer'))){
+ $id='windows-11-'+$pair[0]+'-styler'
+ $file=Join-Path "$studio\Orbit" ($pair[1]+'.json')
+ Run-CLI mod settings write $id $file --quiet
+ $actual=(Run-CLI mod settings get $id --json|ConvertFrom-Json).data.settings
+ foreach($prop in (Get-Content $file -Encoding UTF8 -Raw|ConvertFrom-Json).PSObject.Properties){
+  if($actual.($prop.Name) -cne $prop.Value){throw "Readback mismatch $id $($prop.Name)"}
+ }
+}
+Write-Host 'PASS: signed Windhawk, three disabled mods, 96 profiles and three settings round trips.'

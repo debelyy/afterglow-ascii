@@ -8,9 +8,8 @@ function Assert-CleanHost {
  }
  if((Test-Path "$env:LOCALAPPDATA\Microsoft\Windows\Themes\Afterglow-ACID.theme") -or (Test-Path (Join-Path ([Environment]::GetFolderPath('Startup')) 'Afterglow ACID Windhawk.lnk')) -or (Get-ScheduledTask -TaskName 'Afterglow ACID Shuffle' -ErrorAction SilentlyContinue)){throw 'An installation already exists. Use Control.cmd or Restore.cmd in the original installation.'}
 }
-function Confirm-QuickInstall {
- Assert-CleanHost
- Import-Desktop
+function Confirm-QuickInstall($folder) {
+ if(!('Afterglow' -as [type])){Add-Type -Path (Join-Path $PSScriptRoot 'scripts\Theme.cs')}
  $theme=[Afterglow]::Theme('')
  if(!$theme -or $theme -eq 'Afterglow ACID'){throw 'Save your current theme in Windows Settings first.'}
  Add-Type -AssemblyName System.Windows.Forms
@@ -21,7 +20,7 @@ Your current theme is $theme. Save it under a unique name in Settings before con
 
 Download portable Windhawk 2.0 beta 1 and three shell styling mods. Apply the theme, start Windhawk at sign-in and rotate scenes every 30 minutes. Windhawk runs in the background.
 
-Restore.cmd in $root reverses the installation.
+Restore.cmd in $folder reverses the installation.
 "@
  return [Windows.Forms.MessageBox]::Show($message,'Afterglow / ACID','YesNo','Question','Button2') -eq 'Yes'
 }
@@ -37,7 +36,7 @@ function Install-PrivateEngine {
  $file=Join-Path $env:TEMP ('afterglow-'+[guid]::NewGuid()+'.exe')
  $ProgressPreference='SilentlyContinue'
  try{
-  Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $file
+  Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $file -TimeoutSec 180
   Test-InstallerFile $file
   Assert-CleanHost
   $p=Start-Process -FilePath $file -ArgumentList "/S /PORTABLE /LANG=1033 /D=$wh" -Wait -PassThru
@@ -45,33 +44,57 @@ function Install-PrivateEngine {
  }finally{if(Test-Path -LiteralPath $file){Remove-Item -LiteralPath $file}}
  Test-Engine
 }
-function Copy-Edition($source,$folder){
- if(Test-Path -LiteralPath $folder){throw "Destination already exists: $folder. No files replaced."}
+function Get-EditionFiles($source){
  $files=@('Afterglow.ps1','Setup.ps1','Setup.cmd','Control.cmd','Restore.cmd','Install.cmd','Test.cmd','Prepare.cmd','LICENSE','README.md','README.ru.md')
  foreach($sub in 'scripts','Acid','Walls','profiles','tests'){
+  if(!(Test-Path -LiteralPath "$source\$sub" -PathType Container)){throw "Incomplete release: $sub"}
   foreach($item in Get-ChildItem -LiteralPath "$source\$sub" -Recurse -File){
    if($item.Extension -in '.json','.ps1','.in','.cs','.gif','.png'){$files+=$item.FullName.Substring($source.Length+1)}
   }
  }
- [void](New-Item -ItemType Directory -Path $folder -ErrorAction Stop)
+ foreach($required in 'scripts\Install.ps1','scripts\Prepare.ps1','scripts\Theme.cs','scripts\Afterglow.theme.in','Acid\palettes.json','tests\Verify.ps1'){
+  if($required -notin $files){throw "Incomplete release: $required"}
+ }
+ if(@($files -like 'Walls\*.png').Count -ne 30 -or @($files -like 'profiles\*.json').Count -ne 96){throw 'Incomplete release: images or profiles'}
  foreach($f in $files){
-  $dest=Join-Path $folder $f
+  if(!(Test-Path -LiteralPath (Join-Path $source $f) -PathType Leaf)){throw "Incomplete release: $f"}
+ }
+ return $files
+}
+function Copy-Edition($source,$folder){
+ if(Test-Path -LiteralPath $folder){throw "Destination already exists: $folder. No files replaced."}
+ $files=Get-EditionFiles $source
+ $staging=$folder+'.partial-'+[guid]::NewGuid().ToString('N')
+ [void](New-Item -ItemType Directory -Path $staging -ErrorAction Stop)
+ foreach($f in $files){
+  $dest=Join-Path $staging $f
   [void][IO.Directory]::CreateDirectory((Split-Path -LiteralPath $dest))
   [IO.File]::Copy((Join-Path $source $f),$dest,$false)
  }
- [void][IO.Directory]::CreateDirectory("$folder\tray")
- [void][IO.Directory]::CreateDirectory("$folder\Generated")
+ [void][IO.Directory]::CreateDirectory("$staging\tray")
+ [void][IO.Directory]::CreateDirectory("$staging\Generated")
+ [IO.Directory]::Move($staging,$folder)
+}
+function Start-QuickSetup($source,$folder,[switch]$VerifyOnly){
+ if(!$VerifyOnly){
+  Assert-CleanHost
+  if((Test-Path "$folder\Generated\installation.json") -or (Test-Path "$folder\Windhawk")){
+   throw 'Setup files already exist. Use the existing Control.cmd, Restore.cmd or manual Install.cmd.'
+  }
+  if((Test-Path -LiteralPath $folder) -and $source -ne $folder){
+   throw "Existing folder preserved. To retry a failed download, open Setup.cmd in $folder"
+  }
+  if(!(Confirm-QuickInstall $folder)){Write-Host 'Cancelled. No files copied.';return}
+  $approvedQuickRoot=$folder
+ }
+ if($source -ne $folder){Copy-Edition $source $folder}
+ & "$folder\Afterglow.ps1" Test
+ if($VerifyOnly){Write-Host "Validated in $folder";return}
+ & "$folder\Afterglow.ps1" Install -QuickSetup
+ if(!(Test-Path "$folder\Generated\installation.json")){throw 'Missing installation record.'}
+ if(!(Get-Content "$folder\Generated\installation.json" -Raw | ConvertFrom-Json).Active){throw 'Installation was not activated.'}
+ Start-Process explorer.exe -ArgumentList ('"'+$folder+'"')
 }
 if($Library){return}
-if(!$CheckOnly){Assert-CleanHost}
 $folder=if($CheckOnly){Join-Path $env:TEMP ('Afterglow test '+[guid]::NewGuid())}else{Join-Path $env:LOCALAPPDATA 'Programs\Afterglow-ACID'}
-if($CheckOnly -or $PSScriptRoot -ne $folder){
- Copy-Edition $PSScriptRoot $folder
-}elseif((Test-Path "$folder\Generated\installation.json") -or (Test-Path "$folder\Windhawk")){
- throw 'Setup files already exist. Use the existing Control.cmd, Restore.cmd or manual Install.cmd.'
-}
-& "$folder\Afterglow.ps1" Test
-if($CheckOnly){Write-Host "Validated in $folder";return}
-& "$folder\Afterglow.ps1" Install -QuickSetup
-if(Test-Path "$folder\Generated\installation.json"){Start-Process explorer.exe -ArgumentList ('"'+$folder+'"')}
-else{Write-Host "Staged only. Files are in $folder"}
+Start-QuickSetup $PSScriptRoot $folder -VerifyOnly:$CheckOnly
