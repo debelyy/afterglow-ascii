@@ -65,6 +65,12 @@ function Remove-Edition {
 function Install-Edition {
  if($env:PROCESSOR_ARCHITECTURE -ne 'AMD64' -or ![Environment]::Is64BitProcess -or [Environment]::OSVersion.Version.Build -lt 22000) {throw 'Use 64-bit Windows PowerShell on Windows 11.'}
  if ([Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {throw 'Please run Install without elevation.'}
+ if($QuickSetup){
+  if($root -ne (Join-Path $env:LOCALAPPDATA 'Programs\Afterglow-ACID')){throw 'Run Setup.cmd from the extracted release.'}
+  . "$root\Setup.ps1" -Library
+  if(!(Confirm-QuickInstall)){Write-Host 'Cancelled before download.';return}
+  Install-PrivateEngine
+ }
  Test-Engine
  if(Get-Process windhawk -ErrorAction SilentlyContinue){throw 'Exit Windhawk first. Use a separate portable copy with no personal mods.'}
  if ((Test-Path -LiteralPath $link) -or (Test-Path -LiteralPath $dest) -or (Get-ManagedJob)) {throw 'Existing theme, link or task found. Restore it first.'}
@@ -83,7 +89,7 @@ function Install-Edition {
  if(!$previous -or $previous -eq 'Afterglow ACID'){throw 'Select and save a different Windows theme first.'}
  Write-Host "Previous theme: $previous"
  Write-Host 'Save any unsaved theme in Personalization first. Install downloads three Windhawk mods, changes the theme, adds one startup shortcut and one scheduled task.'
- if((Read-Host 'Type INSTALL to continue') -cne 'INSTALL'){throw 'Cancelled before applying changes.'}
+ if(!$QuickSetup -and (Read-Host 'Type INSTALL to continue') -cne 'INSTALL'){throw 'Cancelled before applying changes.'}
  $data=[pscustomobject]@{Root=$root;Previous=$previous;ThemeHash=(Get-FileHash -LiteralPath "$studio\Afterglow.theme").Hash;Active=$true}
  Save-Install $data
  try {

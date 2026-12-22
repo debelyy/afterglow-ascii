@@ -1,4 +1,4 @@
-param([ValidateSet('Prepare','Install','Restore','Next','Tick','Switch','Check','Pin','Resume','Shuffle','Popups','Saturn','Test')][string]$Mode='Check')
+param([ValidateSet('Prepare','Install','Restore','Next','Tick','Switch','Check','Pin','Resume','Shuffle','Popups','Saturn','Test')][string]$Mode='Check',[switch]$QuickSetup)
 $ErrorActionPreference='Stop'
 $root=$PSScriptRoot
 $themeDir=Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\Themes'

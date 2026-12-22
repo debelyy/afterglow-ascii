@@ -1,0 +1,21 @@
+name: Check Quick Setup
+on:
+  push:
+    branches: [release/quick-setup]
+    tags: ['v*-quick*']
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check profiles and failure paths
+        shell: powershell
+        run: .\tests\SetupCheck.ps1
+      - name: Check signed portable install and disabled mods
+        shell: powershell
+        run: .\tests\PortableCheck.ps1

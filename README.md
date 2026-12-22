@@ -29,6 +29,16 @@ Windows shuffles the still wallpapers. A scheduled PowerShell job checks the pri
 
 ## Install
 
+### Quick setup · 0.2 preview
+
+For Windows 11 x64 without Windhawk. Save your current Windows theme under a distinct name first. Extract the ZIP, double-click **Setup.cmd** as a normal user, review the changes and select **Yes**. If Windows blocks scripts, review the files and your device policy before proceeding.
+
+Setup stages files in `%LOCALAPPDATA%\Programs\Afterglow-ACID`, tests 96 profiles, downloads [Windhawk 2.0 beta 1](https://github.com/ramensoftware/windhawk/releases/tag/2.0.0-beta.1) and checks its SHA-256 and Authenticode signature. It sets up a dedicated portable copy and three mods for Start, the taskbar and Explorer. Windhawk starts at sign-in. A scheduled task rotates scenes every 30 minutes. Internet access is required.
+
+Use **Control.cmd** or **Restore.cmd** in the permanent folder. If you cancel before download, retry **Setup.cmd** from there. Existing Windhawk users should follow the manual instructions below. A full install on a clean Windows machine is still pending. This public edition excludes the author's personal shortcuts, settings and extra utilities.
+
+### Manual setup
+
 **Preview release.** Built around Windows 11 x64, Windows PowerShell 5.1 and [Windhawk 2.0 beta 1](https://github.com/ramensoftware/windhawk/releases/tag/2.0.0-beta.1). Windhawk runs in the background and loads native mods into the Windows shell. Windows updates can change which controls are available. Review the [installer](scripts/Install.ps1) and [controller](Afterglow.ps1) before running them.
 
 1. Save your current theme under a unique name in Settings → Personalization → Themes. Restore uses this name. Keep the saved theme installed.
